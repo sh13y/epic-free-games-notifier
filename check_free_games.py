@@ -287,7 +287,7 @@ def manage_notification_history(games, history_file="notification_history.json",
         with open(history_file, 'r') as f:
             history = json.load(f)
         
-        # Clean up old entries (older than 30 days)
+        # Clean up old entries (older than 365 days)
         current_time = datetime.datetime.now()
         history['notified_games'] = [
             game_id for game_id in history['notified_games']
@@ -315,12 +315,12 @@ def manage_notification_history(games, history_file="notification_history.json",
         return games  # Return all games if there's an error
 
 def _is_old_notification(game_id, current_time):
-    """Check if a notification is older than 30 days."""
+    """Check if a notification is older than 365 days."""
     try:
         # Extract end_date from game_id (format: "title_end_date")
         end_date_str = game_id.split('_')[-1]
         end_date = datetime.datetime.strptime(end_date_str, "%Y-%m-%dT%H:%M:%S.000Z")
-        return (current_time - end_date).days > 30
+        return (current_time - end_date).days > 365
     except Exception:
         return False  # Keep entry if we can't parse the date
 
